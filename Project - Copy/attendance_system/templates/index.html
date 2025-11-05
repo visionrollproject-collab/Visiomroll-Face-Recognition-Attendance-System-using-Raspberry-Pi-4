@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionROLL - HR Attendance</title>
+
+  <!-- ✅ Use Flask static path -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>HR Panel</h2>
+      <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Attendance</a></li>
+        <li><a href="#">Employees</a></li>
+        <li><a href="#">Reports</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <header>
+        <h1>VisionROLL</h1>
+        <div class="filters">
+          <input type="text" id="search" placeholder="Search name...">
+          <select id="departmentFilter">
+            <option>All Departments</option>
+            <option>IT</option>
+            <option>Finance</option>
+            <option>Business</option>
+            <option>Arts</option>
+          </select>
+          <button class="btn green" id="exportBtn">Export CSV</button>
+          <input type="date" id="datePicker">
+          <button class="btn blue">Today</button>
+          <button class="btn blue">Yesterday</button>
+        </div>
+      </header>
+
+      <!-- Attendance Table -->
+      <section class="table-section">
+        <table>
+           <thead>
+			<tr>
+				<th></th>
+				<th>Name</th>
+				<th>Department</th>
+				<th>Status</th>
+				<th>Time</th>
+				</tr>
+			</thead>
+		<tbody id="employeeTable">
+		{% for emp in employees %}
+		<tr>
+		<td><input type="checkbox"></td>
+		<td>{{ emp.name }}</td>
+		<td>{{ emp.department }}</td>
+		<td class="status {{ emp.status|lower }}">{{ emp.status }}</td>
+		<td>{{ emp.time_in }}</td>
+	  </tr>
+	  {% endfor %}
+	</tbody>
+        </table>
+      </section>
+
+      <!-- Monthly Summary -->
+      <section class="summary">
+        <h3>Monthly Summary</h3>
+        <div class="calendar-placeholder">[Calendar Placeholder]</div>
+      </section>
+
+      <!-- ✅ Employee Registration -->
+      <section class="register-section">
+        <h3>Register New Employee</h3>
+
+        <!-- ✅ action now points to Flask route /register -->
+        <form action="/register" method="POST" enctype="multipart/form-data" id="registerForm">
+          <label for="name">Name:</label>
+          <input type="text" name="name" id="name" placeholder="Enter name" required>
+
+          <label for="department">Department:</label>
+          <select name="department" id="department" required>
+            <option value="">Select Department</option>
+            <option>IT</option>
+            <option>Finance</option>
+            <option>Engineering</option>
+            <option>Arts</option>
+            <option>Business</option>
+          </select>
+
+          <label for="photo">Upload Photo:</label>
+          <input type="file" name="photo" id="photo" accept="image/*" required>
+
+          <button class="btn green" type="submit">Register</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ✅ Use Flask static path for JS -->
+  <script src="{{ url_for('static', filename='indexscript.js') }}"></script>
+</body>
+</html>
