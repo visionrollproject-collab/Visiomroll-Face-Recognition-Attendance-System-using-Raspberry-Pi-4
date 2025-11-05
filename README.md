@@ -1,0 +1,2 @@
+# Visiomroll-Face-Recognition-Attendance-System-using-Raspberry-Pi-4
+This project is a Face Recognition Attendance System using Raspberry Pi 4. It is a prototype that records attendance automatically through facial recognition. The system is built with Python, PHP, HTML, OpenCV, and MySQL for smart detection, data storage, and web access. This  solution is fast, contactless, offering better accuracy and efficiency.
